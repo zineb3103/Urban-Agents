@@ -1,0 +1,22 @@
+{
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "properties": {
+          "nom": "Oujda élargi"
+        },
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [[
+            [-1.95, 34.69],
+            [-1.95, 34.66],
+            [-1.88, 34.66],
+            [-1.88, 34.69],
+            [-1.95, 34.69]
+          ]]
+        }
+      }
+    ]
+  }
+  

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Carte EPSG:26191</title>
+  <meta charset='utf-8' />
+  <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css"/>
+  <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/proj4js/2.7.5/proj4.js"></script>
+  <script src="https://unpkg.com/proj4leaflet"></script>
+  <style>
+    html, body, #mapid {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+    }
+  </style>
+</head>
+<body>
+<div id="mapid"></div>
+<script>
+  var crs26191 = new L.Proj.CRS('EPSG:26191',
+    "+proj=lcc +lat_1=33.3 +lat_2=35.7 +lat_0=34.5 +lon_0=-5.4 +x_0=500000 +y_0=300000 +ellps=clrk80 +units=m +no_defs",
+    {
+      resolutions: [8192, 4096, 2048, 1024, 512, 256, 128, 64, 32],
+      origin: [0, 0]
+    });
+
+  var map = L.map('mapid', {
+    crs: crs26191,
+    center: [34.68, -1.9],
+    zoom: 2
+  });
+
+  L.tileLayer.wms('http://81.192.142.94/geoserver/AUOSIG/wms', {
+    layers: 'AUOSIG:pa_oujda',
+    format: 'image/png',
+    transparent: true,
+    version: '1.1.0'
+  }).addTo(map);
+</script>
+</body>
+</html>

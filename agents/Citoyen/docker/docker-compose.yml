@@ -1,0 +1,41 @@
+services:
+  gis_service:
+    build:
+      context: ../services/gis_service
+      dockerfile: Dockerfile
+    container_name: gis_service
+    ports:
+      - "8001:8001"
+    environment:
+      - SQLALCHEMY_DATABASE_URL=postgresql://postgres:postgres@172.17.0.2:5432/sig_db
+    networks:
+      - urban_agents_net
+
+  ocr_service:
+    build:
+      context: ../services/ocr_service
+      dockerfile: Dockerfile
+    container_name: ocr_service
+    ports:
+      - "8000:8000"
+    networks:
+      - urban_agents_net
+
+  frontend:
+    build:
+      context: ../frontend
+      dockerfile: Dockerfile
+    container_name: frontend
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./frontend/public:/app/public/pdfs
+    environment:
+      - GIS_API_URL=http://gis_service:8001/intersect
+      - OCR_API_URL=http://ocr_service:8000/extract
+    networks:
+      - urban_agents_net
+
+networks:
+  urban_agents_net:
+    external: true
